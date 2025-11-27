@@ -1,0 +1,89 @@
+================================================================================
+EXPRESIONES REGULARES - ANALIZADOR LÉXICO
+Universidad Politécnica de Chiapas
+================================================================================
+
+1. EXPRESIÓN REGULAR PARA PALABRAS CLAVE
+   ========================================
+   
+   RegEx: (si|sino|mientras|repite|hasta|inicio|fin|imprimir)
+   
+   Descripción:
+   - Esta expresión acepta EXACTAMENTE una de las 8 palabras clave
+   - El operador | representa alternancia (OR lógico)
+   - Reconoce cadenas completas que coincidan con alguna palabra
+   
+   Acepta:
+   ✓ si
+   ✓ sino
+   ✓ mientras
+   ✓ repite
+   ✓ hasta
+   ✓ inicio
+   ✓ fin
+   ✓ imprimir
+   
+   Rechaza:
+   ✗ s
+   ✗ sin
+   ✗ mie
+   ✗ hola
+   ✗ finalmente
+   ✗ imprimir123
+
+
+2. EXPRESIÓN REGULAR PARA IDENTIFICADORES
+   =======================================
+   
+   RegEx: [UEHM][iehm0-7_&#]*
+   
+   Estructura:
+   - Primer carácter: [UEHM]
+     • Acepta: U, E, H, M (mayúsculas)
+   
+   - Caracteres siguientes: [iehm0-7_&#]*
+     • Acepta: i, e, h, m (minúsculas)
+     • Acepta: 0, 1, 2, 3, 4, 5, 6, 7 (dígitos octales)
+     • Acepta: _ (guión bajo), & (ampersand), # (hash)
+     • El * permite 0 o más repeticiones
+   
+   Acepta:
+   ✓ U                    (solo primer carácter)
+   ✓ E7                   (letra + dígito)
+   ✓ Hi#                  (con símbolo)
+   ✓ Mehm_1               (combinación)
+   ✓ U&&#                 (símbolos especiales)
+   ✓ M0123456             (dígitos octales)
+   ✓ E_i_m_#              (con guiones bajos)
+   ✓ Miem_7               (complejo)
+   ✓ H#i&e                (todos los símbolos)
+   
+   Rechaza:
+   ✗ u                    (minúscula al inicio)
+   ✗ abc                  (primera letra inválida)
+   ✗ E8                   (8 no está en 0-7)
+   ✗ Hxyz                 (x,y,z no permitidas)
+   ✗ 123                  (empieza con número)
+   ✗ E-test               (guión medio no permitido)
+   ✗ Hola                 (l,o,a no permitidas)
+
+
+3. ALFABETO DEL LENGUAJE
+   ======================
+   
+   Para palabras clave:
+   Σ_kw = {a, c, e, f, h, i, m, n, o, p, r, s, t}
+   
+   Para identificadores:
+   Σ_id = {U, E, H, M, i, e, h, m, 0, 1, 2, 3, 4, 5, 6, 7, _, &, #}
+
+
+4. PROPIEDADES
+   ============
+   
+   - Lenguaje de palabras clave: Regular y finito (8 palabras)
+   - Lenguaje de identificadores: Regular e infinito
+   - Ambos reconocibles por DFA (Autómata Finito Determinista)
+   - Complejidad de reconocimiento: O(n) donde n = longitud de entrada
+
+================================================================================

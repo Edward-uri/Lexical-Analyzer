@@ -1,0 +1,102 @@
+================================================================================
+TABLA DE TRANSICIONES DEL DFA
+Universidad Politécnica de Chiapas
+================================================================================
+
+AUTÓMATA FINITO DETERMINISTA PARA PALABRAS CLAVE
+Tipo: Trie (Árbol de Prefijos)
+
+COMPONENTES FORMALES:
+---------------------
+Estados (Q): {q0, q1, q2, ..., q36, F_si, F_sino, F_mientras, F_repite, 
+              F_hasta, F_inicio, F_imprimir, F_fin}
+              
+Alfabeto (Σ): {a, c, e, f, h, i, m, n, o, p, r, s, t}
+
+Estado Inicial (q0): q0
+
+Estados Finales (F): {F_si, F_sino, F_mientras, F_repite, F_hasta, 
+                      F_inicio, F_imprimir, F_fin}
+
+
+TABLA DE TRANSICIONES:
+----------------------
+
+Estado Actual | Símbolo | Estado Siguiente | Token Reconocido
+--------------|---------|------------------|------------------
+q0            | s       | q1               | -
+q0            | m       | q8               | -
+q0            | r       | q15              | -
+q0            | h       | q20              | -
+q0            | i       | q24              | -
+q0            | f       | q35              | -
+q0            | otros   | ERROR            | -
+
+--- CAMINO: "si" y "sino" ---
+q1            | i       | F_si             | KWSI
+F_si          | n       | q2               | -
+q2            | o       | F_sino           | KWSINO
+
+--- CAMINO: "mientras" ---
+q8            | i       | q9               | -
+q9            | e       | q10              | -
+q10           | n       | q11              | -
+q11           | t       | q12              | -
+q12           | r       | q13              | -
+q13           | a       | q14              | -
+q14           | s       | F_mientras       | KWMIENTRAS
+
+--- CAMINO: "repite" ---
+q15           | e       | q16              | -
+q16           | p       | q17              | -
+q17           | i       | q18              | -
+q18           | t       | q19              | -
+q19           | e       | F_repite         | KWREPITE
+
+--- CAMINO: "hasta" ---
+q20           | a       | q21              | -
+q21           | s       | q22              | -
+q22           | t       | q23              | -
+q23           | a       | F_hasta          | KWHASTA
+
+--- CAMINO: "inicio" ---
+q24           | n       | q25              | -
+q25           | i       | q26              | -
+q26           | c       | q27              | -
+q27           | i       | q28              | -
+q28           | o       | F_inicio         | KWINICIO
+
+--- CAMINO: "imprimir" ---
+q24           | m       | q29              | -
+q29           | p       | q30              | -
+q30           | r       | q31              | -
+q31           | i       | q32              | -
+q32           | m       | q33              | -
+q33           | i       | q34              | -
+q34           | r       | F_imprimir       | KWIMPRIMIR
+
+--- CAMINO: "fin" ---
+q35           | i       | q36              | -
+q36           | n       | F_fin            | KWFIN
+
+
+LEYENDA:
+--------
+F_*    = Estado final (acepta)
+ERROR  = Cualquier transición no definida lleva al rechazo
+-      = No reconoce token aún (estado intermedio)
+
+
+EJEMPLO DE EJECUCIÓN:
+---------------------
+
+Entrada: "sino"
+q0 --s--> q1 --i--> F_si --n--> q2 --o--> F_sino [ACEPTA: KWSINO]
+
+Entrada: "sin"
+q0 --s--> q1 --i--> F_si --n--> q2 [RECHAZA: q2 no es estado final]
+
+Entrada: "hola"
+q0 --h--> q20 --o--> ERROR [RECHAZA: no hay transición con 'o' desde q20]
+
+================================================================================
